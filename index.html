@@ -402,9 +402,24 @@ if(mode==="computer"&&current==="O"){setTimeout(computerMove,420)}
 }
 function computerMove(){
  if(finished)return;
- // Prioriza vencer, depois bloquear, depois centro/cantos.
- let move=findStrategicMove("O")??findStrategicMove("X");
- if(move===null||move===undefined){if(!board[4])move=4;else{const corners=[0,2,6,8].filter(i=>!board[i]);if(corners.length)move=corners[Math.floor(Math.random()*corners.length)];else{const empty=board.map((v,i)=>v?null:i).filter(v=>v!==null);move=empty[Math.floor(Math.random()*empty.length)]}}}
+ // Em algumas rodadas, o computador faz uma jogada aleatória e pode cometer um erro.
+ const empty=board.map((v,i)=>v?null:i).filter(v=>v!==null);
+ const makesMistake=Math.random()<0.25; // 25% de chance de errar
+ let move;
+ if(makesMistake){
+   move=empty[Math.floor(Math.random()*empty.length)];
+ }else{
+   // Normalmente prioriza vencer, depois bloquear, depois centro/cantos.
+   move=findStrategicMove("O")??findStrategicMove("X");
+   if(move===null||move===undefined){
+     if(!board[4])move=4;
+     else{
+       const corners=[0,2,6,8].filter(i=>!board[i]);
+       if(corners.length)move=corners[Math.floor(Math.random()*corners.length)];
+       else move=empty[Math.floor(Math.random()*empty.length)];
+     }
+   }
+ }
  if(move!==undefined&&move!==null)play(move);
 }
 function findStrategicMove(mark){for(let i=0;i<9;i++){if(!board[i]){board[i]=mark;const w=winner();board[i]="";if(w)return i}}return null}
