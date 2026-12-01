@@ -254,6 +254,52 @@ input[type=text] { padding:clamp(7px,1.2vh,11px) 12px; }
   .mode small { font-size: .58rem !important; }
 }
 
+
+
+/* Modo de jogo: reorganiza o cabeçalho e o tabuleiro para caber na tela */
+body.playing .app { gap: clamp(2px, .45vh, 6px); padding-top: clamp(4px, .7vh, 9px); padding-bottom: clamp(4px, .7vh, 9px); }
+body.playing .school { font-size: clamp(.55rem, 1.05vh, .72rem); }
+body.playing .logo-wrap {
+  height: clamp(58px, 9vh, 92px) !important;
+  max-width: min(360px, 48vw) !important;
+  margin: 0 auto !important;
+}
+body.playing #game {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: clamp(3px, .55vh, 7px);
+  padding: clamp(6px, 1vh, 12px);
+}
+body.playing .game-head { width: 100%; margin: 0; justify-content: center; gap: clamp(5px, 1vw, 12px); }
+body.playing .player-card { padding: clamp(4px, .65vh, 8px) clamp(7px, 1vw, 12px); border-radius: 12px; }
+body.playing .player-card .face { font-size: clamp(1.1rem, 2.6vh, 1.55rem); }
+body.playing .player-name { font-size: clamp(.68rem, 1.35vh, .9rem); }
+body.playing .player-mark { font-size: clamp(.55rem, 1vh, .7rem); }
+body.playing .vs { font-size: clamp(.7rem, 1.3vh, .9rem); }
+body.playing .status { margin: 0; min-height: 0; font-size: clamp(.72rem, 1.55vh, .98rem); line-height: 1.2; }
+body.playing .board { width: min( min(36vh, 360px), 68vw ); max-width: 100%; gap: clamp(4px, .65vh, 7px); }
+body.playing .cell { min-width: 0; border-radius: clamp(8px, 1.2vh, 14px); font-size: clamp(2rem, 7vh, 4rem); }
+body.playing .scoreboard { margin-top: 0; gap: 6px; }
+body.playing .score { min-width: clamp(65px, 9vw, 90px); padding: clamp(4px, .65vh, 7px) 9px; font-size: clamp(.6rem, 1.15vh, .78rem); }
+body.playing .score b { font-size: clamp(.9rem, 1.8vh, 1.15rem); }
+body.playing .game-actions { margin-top: 0; gap: 7px; }
+body.playing .small-btn { padding: clamp(5px, .8vh, 8px) 11px; font-size: clamp(.62rem, 1.15vh, .78rem); }
+body.playing .footer { font-size: clamp(.52rem, .9vh, .65rem); margin: 0; }
+@media (max-width: 760px) {
+  body.playing .logo-wrap { height: clamp(48px, 8vh, 72px) !important; max-width: 56vw !important; }
+  body.playing .board { width: min( min(39vh, 340px), 78vw ); }
+  body.playing .game-head { gap: 4px; }
+  body.playing .player-card { gap: 5px; padding: 4px 6px; }
+  body.playing .player-name { max-width: 25vw; font-size: clamp(.62rem, 1.25vh, .8rem); }
+}
+@media (max-height: 560px) {
+  body.playing .logo-wrap { height: 6vh !important; }
+  body.playing .board { width: min(31vh, 270px); }
+  body.playing .game-head .player-mark { display: none; }
+}
+
 </style>
 </head>
 <body>
@@ -340,7 +386,7 @@ $("startBtn").onclick=()=>{
   avatar2=mode==="friend"?avatars[(selectedAvatar+1)%avatars.length]:"🤖";
   $("p1Name").textContent=player1;$("p2Name").textContent=player2;$("p1Face").textContent=avatars[selectedAvatar];$("p2Face").textContent=avatar2;
   $("opponentScoreLabel").textContent=mode==="computer"?"🤖 Computador":"👫 "+player2;
-  $("setup").classList.add("hidden");$("game").classList.remove("hidden");scores={wins:0,draws:0,losses:0};updateScores();newRound();
+  $("setup").classList.add("hidden");$("game").classList.remove("hidden");document.body.classList.add("playing");scores={wins:0,draws:0,losses:0};updateScores();newRound();
 };
 function newRound(){board=Array(9).fill("");current="X";finished=false;render();setStatus(`Vez de ${player1} (X)`);}
 function render(){
@@ -365,7 +411,7 @@ function findStrategicMove(mark){for(let i=0;i<9;i++){if(!board[i]){board[i]=mar
 function setStatus(t){$("status").textContent=t}
 function updateScores(){$("wins").textContent=scores.wins;$("draws").textContent=scores.draws;$("losses").textContent=scores.losses}
 $("newRound").onclick=newRound;
-$("changePlayer").onclick=()=>{$("game").classList.add("hidden");$("setup").classList.remove("hidden")};
+$("changePlayer").onclick=()=>{$("game").classList.add("hidden");$("setup").classList.remove("hidden");document.body.classList.remove("playing")};
 </script>
 </body>
 </html>
